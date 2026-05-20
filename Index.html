@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Flip Clock Countdown · Promo LXVIII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        body {
+            min-height: 100vh;
+            /* SE ASIGNA TU ARCHIVO DE FONDO EXACTO */
+            background-image: url('Pre-Promo (2).png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: 'Inter', 'Arial Black', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        /* Capa azul cobalto translúcida para unificar el tono con tu foto de la promo */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, rgba(0, 45, 98, 0.85) 0%, rgba(10, 25, 47, 0.9) 100%);
+            z-index: 1;
+        }
+
+        .flip-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+            aspect-ratio: 9 / 16;
+            background: rgba(10, 25, 47, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem 1.5rem 2rem 1.5rem;
+        }
+
+        /* Contenedor del logo */
+        .logo-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 1rem;
+        }
+        .promo-logo {
+            width: 100%;
+            max-height: 120px;
+            object-fit: contain;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #93c5fd;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .flip-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            justify-content: center;
+            flex-grow: 1;
+        }
+        .flip-digits {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        /* Estilo mecánico del reloj en Azul Cobalto */
+        .flip-card {
+            position: relative;
+            width: 90px;
+            height: 120px;
+            background-color: #002D62; 
+            border-radius: 16px;
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.2);
+            perspective: 600px;
+            overflow: hidden;
+            border: 1px solid rgba(147, 197, 253, 0.2);
+        }
+        
+        /* Línea de corte física central */
+        .flip-card::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 10;
+            transform: translateY(-50%);
+        }
+
+        /* Pestaña lateral izquierda */
+        .flip-card::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 4px;
+            height: 8px;
+            background: #0d1b2a;
+            z-index: 12;
+            transform: translateY(-50%);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        /* Pestaña lateral derecha */
+        .flip-card .right-tab {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 4px;
+            height: 8px;
+            background: #0d1b2a;
+            z-index: 12;
+            transform: translateY(-50%);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .card-number {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            background: radial-gradient(circle at 50% 30%, #0056b3, #002244);
+            font-family: 'Inter', sans-serif;
+            z-index: 2;
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes flipDown {
+            0% { transform: rotateX(0deg); opacity: 1; }
+            45% { transform: rotateX(-90deg); opacity: 0.6; }
+            55% { transform: rotateX(90deg); opacity: 0.6; }
+            100% { transform: rotateX(0deg); opacity: 1; }
+        }
+        .flip-animation {
+            animation: flipDown 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .days-label {
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #ffffff;
+            background: #0047AB;
+            padding: 0.5rem 1.8rem;
+            border-radius: 9999px;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,71,171,0.3);
+            text-transform: uppercase;
+        }
+
+        footer {
+            width: 100%;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .subnote {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 9999px;
+            padding: 0.3rem 1.2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+<div class="flip-container">
+    <div class="logo-container">
+        <img src="Logo en Blanco.png" alt="Promo LXVIII" class="promo-logo">
+    </div>
+
+    <div class="flip-unit">
+        <div class="countdown-label">Faltan</div>
+        <div class="flip-digits">
+            <div class="flip-card" id="tensCard">
+                <div class="right-tab"></div>
+                <div class="card-number" id="tensDigit">0</div>
+            </div>
+            <div class="flip-card" id="unitsCard">
+                <div class="right-tab"></div>
+                <div class="card-number" id="unitsDigit">0</div>
+            </div>
+        </div>
+        <div class="days-label">Días</div>
+    </div>
+
+    <footer>
+        <div class="subnote">
+            Meta: 19 · Junio · 2026
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Configuración Meta: 19 de Junio de 2026
+    const TARGET_DATE = new Date(2026, 5, 19, 0, 0, 0); 
+
+    const tensElement = document.getElementById('tensDigit');
+    const unitsElement = document.getElementById('unitsDigit');
+    const tensCard = document.getElementById('tensCard');
+    const unitsCard = document.getElementById('unitsCard');
+
+    let currentTens = -1;
+    let currentUnits = -1;
+    let isAnimating = false;
+
+    function getRemainingDaysFormatted() {
+        const today = new Date();
+        const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        const targetMidnight = new Date(TARGET_DATE.getFullYear(), TARGET_DATE.getMonth(), TARGET_DATE.getDate());
+        
+        const diffTime = targetMidnight - todayMidnight;
+        let daysRemaining = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        if (daysRemaining < 0) daysRemaining = 0;
+        
+        let daysStr = daysRemaining.toString().padStart(2, '0');
+        if (daysStr.length > 2) daysStr = daysStr.slice(-2);
+        
+        return {
+            tens: parseInt(daysStr.charAt(0), 10),
+            units: parseInt(daysStr.charAt(1), 10)
+        };
+    }
+
+    function applyFlipAnimation(cardElement, digitElement, newDigit) {
+        return new Promise((resolve) => {
+            cardElement.classList.remove('flip-animation');
+            void cardElement.offsetWidth;
+            cardElement.classList.add('flip-animation');
+            
+            setTimeout(() => {
+                digitElement.textContent = newDigit;
+            }, 220);
+            
+            cardElement.addEventListener('animationend', () => {
+                cardElement.classList.remove('flip-animation');
+                resolve();
+            }, { once: true });
+        });
+    }
+
+    async function updateFlipClock() {
+        if (isAnimating) return;
+        const { tens, units } = getRemainingDaysFormatted();
+        
+        if (currentTens === tens && currentUnits === units && currentTens !== -1) return;
+        isAnimating = true;
+        
+        const tensChanged = (currentTens !== tens);
+        const unitsChanged = (currentUnits !== units);
+        
+        const isInitial = (currentTens === -1);
+        currentTens = tens;
+        currentUnits = units;
+        
+        if (isInitial) {
+            tensElement.textContent = '0';
+            unitsElement.textContent = '0';
+            await applyFlipAnimation(tensCard, tensElement, tens);
+            await applyFlipAnimation(unitsCard, unitsElement, units);
+        } else {
+            if (tensChanged && unitsChanged) {
+                await applyFlipAnimation(tensCard, tensElement, tens);
+                await applyFlipAnimation(unitsCard, unitsElement, units);
+            } else if (tensChanged) {
+                await applyFlipAnimation(tensCard, tensElement, tens);
+            } else if (unitsChanged) {
+                await applyFlipAnimation(unitsCard, unitsElement, units);
+            }
+        }
+        isAnimating = false;
+    }
+    
+    setInterval(updateFlipClock, 60000);
+    window.addEventListener('load', updateFlipClock);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) updateFlipClock(); });
+</script>
+</body>
+</html>
